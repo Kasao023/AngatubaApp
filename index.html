@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Angatuba · A cidade na palma da mão</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-content">
+    <div class="splash-logo">🏙️</div>
+    <h1>Angatuba</h1>
+    <p>A cidade na palma da mão</p>
+    <div class="splash-loader"><span></span></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="app-header">
+  <button class="icon-btn" onclick="toggleDrawer()" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="header-brand" onclick="goTo('home')">
+    <div class="brand-icon">🏙️</div>
+    <div class="brand-text">
+      <strong>Angatuba</strong>
+      <span>SP · Brasil</span>
+    </div>
+  </div>
+  <button class="icon-btn" onclick="goTo('perfil')" aria-label="Perfil">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+  </button>
+</header>
+
+<!-- DRAWER -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="drawer-avatar">🏙️</div>
+    <h2>Angatuba App</h2>
+    <p>A cidade na palma da mão</p>
+  </div>
+  <nav class="drawer-nav">
+    <a onclick="goTo('home')"><span class="nav-emoji">🏠</span> Início</a>
+    <a onclick="goTo('noticias')"><span class="nav-emoji">📰</span> Notícias</a>
+    <a onclick="goTo('guia')"><span class="nav-emoji">🏪</span> Guia Comercial</a>
+    <a onclick="goTo('turismo')"><span class="nav-emoji">🏞️</span> Turismo</a>
+    <a onclick="goTo('eventos')"><span class="nav-emoji">📅</span> Eventos</a>
+    <a onclick="goTo('cupons')"><span class="nav-emoji">🎟️</span> Cupons</a>
+    <a onclick="goTo('sorteios')"><span class="nav-emoji">🎁</span> Sorteios</a>
+    <a onclick="goTo('emergencia')"><span class="nav-emoji">🚑</span> Emergência</a>
+    <a onclick="goTo('perfil')"><span class="nav-emoji">👤</span> Meu Perfil</a>
+    <a onclick="goTo('sobre')"><span class="nav-emoji">ℹ️</span> Sobre</a>
+  </nav>
+  <div class="drawer-foot">v1.0 · Feito com ❤️ para Angatuba</div>
+</aside>
+<div class="overlay" id="overlay" onclick="toggleDrawer()"></div>
+
+<!-- CONTEÚDO -->
+<main id="app">
+
+  <!-- HOME -->
+  <section class="page active" id="page-home">
+
+    <div class="greeting">
+      <div>
+        <p id="greetingText">Olá, bem-vindo 👋</p>
+        <h1>Angatuba</h1>
+      </div>
+      <button class="notif-btn" onclick="toast('Nenhuma notificação nova')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      </button>
+    </div>
+
+    <div class="search-bar" onclick="goTo('guia')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Buscar lojas, serviços, eventos...</span>
+    </div>
+
+    <div class="banner-carousel">
+      <div class="banner-track" id="bannerTrack"></div>
+      <div class="banner-dots" id="bannerDots"></div>
+    </div>
+
+    <div class="quick-grid">
+      <div class="quick-item" onclick="goTo('guia')">
+        <div class="quick-icon icon-rose">🏪</div>
+        <span>Guia</span>
+      </div>
+      <div class="quick-item" onclick="goTo('eventos')">
+        <div class="quick-icon icon-blue">📅</div>
+        <span>Eventos</span>
+      </div>
+      <div class="quick-item" onclick="goTo('cupons')">
+        <div class="quick-icon icon-amber">🎟️</div>
+        <span>Cupons</span>
+      </div>
+      <div class="quick-item" onclick="goTo('sorteios')">
+        <div class="quick-icon icon-violet">🎁</div>
+        <span>Sorteios</span>
+      </div>
+      <div class="quick-item" onclick="goTo('turismo')">
+        <div class="quick-icon icon-teal">🏞️</div>
+        <span>Turismo</span>
+      </div>
+      <div class="quick-item" onclick="goTo('noticias')">
+        <div class="quick-icon icon-indigo">📰</div>
+        <span>Notícias</span>
+      </div>
+      <div class="quick-item" onclick="goTo('emergencia')">
+        <div class="quick-icon icon-red">🚑</div>
+        <span>Emergência</span>
+      </div>
+      <div class="quick-item" onclick="goTo('sobre')">
+        <div class="quick-icon icon-slate">ℹ️</div>
+        <span>Sobre</span>
+      </div>
+    </div>
+
+    <div class="promo-card" onclick="goTo('cupons')">
+      <div class="promo-badge">🔥 OFERTA</div>
+      <div class="promo-body">
+        <h3>Cupons com até 30% OFF</h3>
+        <p>Aproveite nas lojas parceiras do app</p>
+      </div>
+      <div class="promo-icon">🎟️</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <h2>Lojas em destaque</h2>
+          <p>Confira os melhores parceiros</p>
+        </div>
+        <button class="link-btn" onclick="goTo('guia')">Ver todas →</button>
+      </div>
+      <div class="store-list" id="homeLojas"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <h2>Últimas notícias</h2>
+          <p>Fique por dentro</p>
+        </div>
+        <button class="link-btn" onclick="goTo('noticias')">Ver mais →</button>
+      </div>
+      <div class="news-list" id="homeNoticias"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <h2>Próximos eventos</h2>
+          <p>Agenda da cidade</p>
+        </div>
+        <button class="link-btn" onclick="goTo('eventos')">Ver todos →</button>
+      </div>
+      <div class="event-list" id="homeEventos"></div>
+    </div>
+
+    <div style="height:24px"></div>
+  </section>
+
+  <!-- GUIA -->
+  <section class="page" id="page-guia">
+    <div class="page-head">
+      <h1>Guia Comercial</h1>
+      <p>Lojas e serviços de Angatuba</p>
+    </div>
+    <div class="search-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchGuia" placeholder="Buscar loja, serviço..." oninput="renderGuia()" />
+    </div>
+    <div class="cat-chips" id="catChips"></div>
+    <div class="store-list padded" id="listaGuia"></div>
+    <div style="height:24px"></div>
+  </section>
+
+  <!-- NOTÍCIAS -->
+  <section class="page" id="page-noticias">
+    <div class="page-head">
+      <h1>Notícias</h1>
+      <p>O que acontece em Angatuba</p>
+    </div>
+    <div class="news-list padded" id="listaNoticias"></div>
+    <div style="height:24px"></div>
+  </section>
+
+  <!-- TURISMO -->
+  <section class="page" id="page-turismo">
+    <div class="page-head">
+      <h1>Turismo</h1>
+      <p>Descubra os encantos da cidade</p>
+    </div>
+    <div class="news-list padded" id="listaTurismo"></div>
+    <div style="height:24px"></div>
+  </section>
+
+  <!-- EVENTOS -->
+  <section class="page" id="page-eventos">
+    <div class="page-head">
+      <h1>Eventos</h1>
+      <p>Agenda cultural e de lazer</p>
+    </div>
+    <div class="event-list padded" id="listaEventos"></div>
+    <div style="height:24px"></div>
+  </section>
+
+  <!-- CUPONS -->
+  <section class="page" id="page-cupons">
+    <div class="page-head">
+      <h1>🎟️ Cupons</h1>
+      <p>Descontos exclusivos pra você</p>
+    </div>
+    <div class="coupon-list" id="listaCupons"></div>
+    <div style="height:24px"></div>
+  </section>
+
+  <!-- SORTEIOS -->
+  <section class="page" id="page-sorteios">
+    <div class="page-head">
+      <h1>🎁 Sorteios</h1>
+      <p>Participe grátis e concorra a prêmios</p>
+    </div>
+    <div class="coupon-list" id="listaSorteios"></div>
+    <div style="height:24px"></div>
+  </section>
+
+  <!-- EMERGÊNCIA -->
+  <section class="page" id="page-emergencia">
+    <div class="page-head">
+      <h1>🚑 Emergência</h1>
+      <p>Telefones úteis de Angatuba</p>
+    </div>
+    <div class="emergency-list" id="listaEmergencia"></div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="page" id="page-sobre">
+    <div class="page-head">
+      <h1>Sobre o app</h1>
+      <p>Angatuba App · v1.0</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🏙️</div>
+      <h3>Angatuba na palma da mão</h3>
+      <p>O guia digital da cidade de Angatuba-SP. Encontre o comércio local, notícias, eventos, turismo, cupons de desconto e sorteios — tudo em um só lugar.</p>
+      <p>Desenvolvido para aproximar moradores e visitantes do comércio e da cultura da cidade.</p>
+      <div class="about-meta">
+        <span>Versão 1.0.0</span>
+        <span>Feito com ❤️</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+  <section class="page" id="page-perfil">
+    <div class="perfil-hero">
+      <div class="perfil-avatar">👤</div>
+      <h2 id="perfilNome">Visitante</h2>
+      <p id="perfilInfo">Entre para aproveitar tudo</p>
+      <button class="btn-primary" onclick="fazerLogin()" id="btnLogin">Entrar / Cadastrar</button>
+    </div>
+    <div class="perfil-stats">
+      <div><strong id="statCupons">0</strong><span>Cupons</span></div>
+      <div><strong id="statSorteios">0</strong><span>Sorteios</span></div>
+      <div><strong id="statFav">0</strong><span>Favoritos</span></div>
+    </div>
+    <div class="perfil-menu">
+      <a onclick="goTo('cupons')"><span>🎟️</span> Meus cupons <em>›</em></a>
+      <a onclick="goTo('sorteios')"><span>🎁</span> Meus sorteios <em>›</em></a>
+      <a onclick="goTo('guia')"><span>🏪</span> Lojas favoritas <em>›</em></a>
+      <a onclick="goTo('sobre')"><span>ℹ️</span> Sobre o app <em>›</em></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="home" onclick="goTo('home')">
+    <span class="nav-icon">🏠</span><span class="nav-label">Início</span>
+  </button>
+  <button class="nav-btn" data-page="guia" onclick="goTo('guia')">
+    <span class="nav-icon">🏪</span><span class="nav-label">Guia</span>
+  </button>
+  <button class="nav-btn" data-page="eventos" onclick="goTo('eventos')">
+    <span class="nav-icon">📅</span><span class="nav-label">Eventos</span>
+  </button>
+  <button class="nav-btn" data-page="cupons" onclick="goTo('cupons')">
+    <span class="nav-icon">🎟️</span><span class="nav-label">Cupons</span>
+  </button>
+  <button class="nav-btn" data-page="perfil" onclick="goTo('perfil')">
+    <span class="nav-icon">👤</span><span class="nav-label">Perfil</span>
+  </button>
+</nav>
+
+<!-- MODAL -->
+<div class="modal" id="modalDetalhe">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="fecharModal()">✕</button>
+    <div id="modalConteudo"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+  // Fallback que garante que a splash some mesmo se o JS quebrar
+  setTimeout(function () {
+    var s = document.getElementById('splash');
+    if (s) s.classList.add('hide');
+  }, 2000);
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+</script>
+</body>
+</html>
