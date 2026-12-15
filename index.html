@@ -13,21 +13,27 @@
 </head>
 <body>
 
+<!-- SPLASH -->
 <div id="splash">
   <div class="splash-content">
-    <div class="splash-logo">🏙️</div>
+    <div class="splash-logo">
+      <img src="brasaoMunicipal.png" alt="Brasão de Angatuba" />
+    </div>
     <h1>Angatuba</h1>
     <p>A cidade na palma da mão</p>
     <div class="splash-loader"><span></span></div>
   </div>
 </div>
 
+<!-- HEADER -->
 <header class="app-header">
   <button class="icon-btn" onclick="toggleDrawer()" aria-label="Menu">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
   <div class="header-brand" onclick="goTo('home')">
-    <div class="brand-icon">🏙️</div>
+    <div class="brand-icon">
+      <img src="brasaoMunicipal.png" alt="Brasão de Angatuba" />
+    </div>
     <div class="brand-text">
       <strong>Angatuba</strong>
       <span>SP · Brasil</span>
@@ -38,9 +44,12 @@
   </button>
 </header>
 
+<!-- DRAWER -->
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
-    <div class="drawer-avatar">🏙️</div>
+    <div class="drawer-avatar">
+      <img src="brasaoMunicipal.png" alt="Brasão de Angatuba" />
+    </div>
     <h2>Angatuba App</h2>
     <p>A cidade na palma da mão</p>
   </div>
@@ -53,10 +62,11 @@
     <a onclick="goTo('perfil')"><span class="nav-emoji">👤</span> Meu Perfil</a>
     <a onclick="goTo('sobre')"><span class="nav-emoji">ℹ️</span> Sobre</a>
   </nav>
-  <div class="drawer-foot">v2.3 · Feito com ❤️ para Angatuba</div>
+  <div class="drawer-foot">v2.4 · Feito com ❤️ para Angatuba</div>
 </aside>
 <div class="overlay" id="overlay" onclick="toggleDrawer()"></div>
 
+<!-- CONTEÚDO -->
 <main id="app">
 
   <!-- HOME -->
@@ -226,10 +236,12 @@
   <section class="page" id="page-sobre">
     <div class="page-head">
       <h1>Sobre o app</h1>
-      <p>Angatuba App · v2.3</p>
+      <p>Angatuba App · v2.4</p>
     </div>
     <div class="about-card">
-      <div class="about-icon">🏙️</div>
+      <div class="about-icon">
+        <img src="brasaoMunicipal.png" alt="Brasão de Angatuba" />
+      </div>
       <h3>Angatuba na palma da mão</h3>
       <p>O guia digital da cidade de Angatuba-SP. Encontre o comércio local, eventos, turismo e telefones úteis — tudo em um só lugar.</p>
     </div>
@@ -251,6 +263,7 @@
 
 </main>
 
+<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
   <button class="nav-btn active" data-page="home" onclick="goTo('home')">
     <span class="nav-icon">🏠</span><span class="nav-label">Início</span>
@@ -269,6 +282,7 @@
   </button>
 </nav>
 
+<!-- MODAL -->
 <div class="modal" id="modalDetalhe">
   <div class="modal-box">
     <div class="modal-handle"></div>
