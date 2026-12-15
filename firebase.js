@@ -1,6 +1,6 @@
 /* =====================================================
-   firebase.js — conecta no Realtime Database e renderiza
-   TODOS os dados do app
+   firebase.js — conecta no Realtime Database
+   COM FALLBACK LOCAL para não travar se Firebase falhar
    ===================================================== */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -18,69 +18,114 @@ const firebaseConfig = {
   appId: "1:707183748607:web:531c104195f79e195733ca"
 };
 
-let db;
+// ============ DADOS DE FALLBACK (aparecem se o Firebase falhar) ============
+const FALLBACK = {
+  banners: [
+    { titulo: "Bem-vindo a Angatuba", sub: "A cidade na palma da mão", tag: "ANGATUBA", image: "brasaoMunicipal.png" }
+  ],
+  lojas: [
+    { id: 1, nome: "Restaurante Sabor da Serra", categoria: "Restaurantes", emoji: "🍽️", descricao: "Comida caseira e delivery.", endereco: "Rua XV de Novembro, 250", telefone: "(15) 99999-1111", whatsapp: "5515999991111", destaque: true },
+    { id: 2, nome: "Pizzaria Forno de Pedra", categoria: "Pizzarias", emoji: "🍕", descricao: "Pizzas artesanais.", endereco: "Rua Rio Branco, 90", telefone: "(15) 99999-8888", whatsapp: "5515999998888", destaque: true }
+  ],
+  eventos: [
+    { titulo: "Festival Gastronômico", local: "Praça Central", dia: "15", mes: "MAR" },
+    { titulo: "Feira do Produtor", local: "Mercado Municipal", dia: "22", mes: "FEV" }
+  ],
+  pontos: [],
+  historia: [],
+  emergencia: [
+    { nome: "Polícia Militar", numero: "190", icon: "🚔" },
+    { nome: "SAMU", numero: "192", icon: "🚑" },
+    { nome: "Bombeiros", numero: "193", icon: "🚒" }
+  ]
+};
+
+let db = null;
+let firebaseOK = false;
+
 try {
   const app = initializeApp(firebaseConfig);
   db = getDatabase(app);
   console.log('[Firebase] conectado');
+  firebaseOK = true;
 } catch (err) {
   console.error('[Firebase] erro ao inicializar:', err);
 }
 
-/* ============ RENDERIZAÇÃO ============ */
+/* ============ FUNÇÕES DE RENDERIZAÇÃO ============ */
+
 function renderBanners() {
   const track = document.getElementById('bannerTrack');
   const dots = document.getElementById('bannerDots');
   const carousel = document.getElementById('bannerCarousel');
   if (!track) return;
 
-  if (!DB.banners || DB.banners.length === 0) {
+  const lista = (DB.banners && DB.banners.length > 0) ? DB.banners : FALLBACK.banners;
+  if (!lista || lista.length === 0) {
     if (carousel) carousel.style.display = 'none';
     return;
   }
   if (carousel) carousel.style.display = 'block';
 
-  track.innerHTML = DB.banners.map(b =>
+  track.innerHTML = lista.map(b =>
     `<div class="banner-slide" style="background-image:url('${b.image}')">` +
       `<div><small>${b.tag || ''}</small><h3>${b.titulo || ''}</h3><p>${b.sub || ''}</p></div></div>`
   ).join('');
 
-  dots.innerHTML = DB.banners.map((_, i) =>
+  dots.innerHTML = lista.map((_, i) =>
     `<span class="${i === 0 ? 'active' : ''}"></span>`
   ).join('');
 
   let idx = 0;
   track.style.transform = 'translateX(0)';
   if (window._bannerTimer) clearInterval(window._bannerTimer);
-  window._bannerTimer = setInterval(() => {
-    idx = (idx + 1) % DB.banners.length;
-    track.style.transform = `translateX(-${idx * 100}%)`;
-    document.querySelectorAll('.banner-dots span').forEach((d, i) =>
-      d.classList.toggle('active', i === idx)
-    );
-  }, 4000);
+  if (lista.length > 1) {
+    window._bannerTimer = setInterval(() => {
+      idx = (idx + 1) % lista.length;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      document.querySelectorAll('.banner-dots span').forEach((d, i) =>
+        d.classList.toggle('active', i === idx)
+      );
+    }, 4000);
+  }
 }
 
 function renderHomeLojas() {
   const el = document.getElementById('homeLojas');
   if (!el) return;
-  if (!DB.lojas || DB.lojas.length === 0) {
+
+  const lista = (DB.lojas && DB.lojas.length > 0) ? DB.lojas : FALLBACK.lojas;
+  if (!lista || lista.length === 0) {
     el.innerHTML = '<p style="text-align:center;color:#94a3b8;padding:20px;">Nenhum comércio cadastrado ainda.</p>';
     return;
   }
-  let destaques = DB.lojas.filter(l => l.destaque === true);
-  if (destaques.length === 0) destaques = DB.lojas.slice(0, 4);
+  let destaques = lista.filter(l => l.destaque === true);
+  if (destaques.length === 0) destaques = lista.slice(0, 4);
   el.innerHTML = destaques.map(window.storeCardHTML).join('');
+}
+
+function renderHomeEventos() {
+  const el = document.getElementById('homeEventos');
+  if (!el) return;
+
+  const lista = (DB.eventos && DB.eventos.length > 0) ? DB.eventos : FALLBACK.eventos;
+  if (!lista || lista.length === 0) {
+    el.innerHTML = '<p style="text-align:center;color:#94a3b8;padding:20px;">Nenhum evento cadastrado ainda.</p>';
+    return;
+  }
+  el.innerHTML = lista.slice(0, 3).map(window.eventCardHTML).join('');
 }
 
 function renderEventosLista() {
   const el = document.getElementById('listaEventos');
   if (!el) return;
-  if (!DB.eventos || DB.eventos.length === 0) {
+
+  const lista = (DB.eventos && DB.eventos.length > 0) ? DB.eventos : FALLBACK.eventos;
+  if (!lista || lista.length === 0) {
     el.innerHTML = '<p style="text-align:center;color:#94a3b8;padding:20px;">Nenhum evento cadastrado ainda.</p>';
     return;
   }
-  el.innerHTML = DB.eventos.map(window.eventCardHTML).join('');
+  el.innerHTML = lista.map(window.eventCardHTML).join('');
 }
 
 function renderPontos() {
@@ -106,17 +151,33 @@ function renderHistoria() {
 function renderEmergenciaLista() {
   const el = document.getElementById('listaEmergencia');
   if (!el) return;
-  if (!DB.emergencia || DB.emergencia.length === 0) {
+
+  const lista = (DB.emergencia && DB.emergencia.length > 0) ? DB.emergencia : FALLBACK.emergencia;
+  if (!lista || lista.length === 0) {
     el.innerHTML = '<p style="text-align:center;color:#94a3b8;padding:20px;">Nenhum telefone cadastrado ainda.</p>';
     return;
   }
-  el.innerHTML = DB.emergencia.map(window.emergenciaCardHTML).join('');
+  el.innerHTML = lista.map(window.emergenciaCardHTML).join('');
 }
 
-/* ============ OUVIR FIREBASE ============ */
+/* ============ RENDERIZA TUDO COM FALLBACK IMEDIATAMENTE ============ */
+// Isso garante que o app NUNCA fica em "Carregando..." 
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('[firebase.js] renderizando com fallback...');
+  renderBanners();
+  renderHomeLojas();
+  renderHomeEventos();
+  renderEventosLista();
+  renderPontos();
+  renderHistoria();
+  renderEmergenciaLista();
+});
+
+/* ============ OUVIR FIREBASE (atualiza quando chegar) ============ */
 if (db) {
 
   onValue(ref(db, 'banners'), snap => {
+    console.log('[Firebase] banners atualizados');
     if (snap.exists()) {
       const val = snap.val();
       DB.banners = Object.keys(val).map(k => val[k]);
@@ -125,6 +186,7 @@ if (db) {
   }, err => console.error('[Firebase] erro banners:', err));
 
   onValue(ref(db, 'lojas'), snap => {
+    console.log('[Firebase] lojas atualizadas');
     if (snap.exists()) {
       const val = snap.val();
       DB.lojas = Object.keys(val).map(k => val[k]);
@@ -134,10 +196,12 @@ if (db) {
   }, err => console.error('[Firebase] erro lojas:', err));
 
   onValue(ref(db, 'eventos'), snap => {
+    console.log('[Firebase] eventos atualizados');
     if (snap.exists()) {
       const val = snap.val();
       DB.eventos = Object.keys(val).map(k => val[k]);
     } else { DB.eventos = []; }
+    renderHomeEventos();
     renderEventosLista();
   }, err => console.error('[Firebase] erro eventos:', err));
 
@@ -166,5 +230,5 @@ if (db) {
   }, err => console.error('[Firebase] erro emergencia:', err));
 
 } else {
-  console.error('[Firebase] db não inicializado');
+  console.error('[Firebase] db não inicializado — usando fallback apenas');
 }

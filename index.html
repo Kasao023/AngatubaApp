@@ -13,7 +13,6 @@
 </head>
 <body>
 
-<!-- SPLASH -->
 <div id="splash">
   <div class="splash-content">
     <div class="splash-logo">
@@ -25,7 +24,6 @@
   </div>
 </div>
 
-<!-- HEADER -->
 <header class="app-header">
   <button class="icon-btn" onclick="toggleDrawer()" aria-label="Menu">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -44,7 +42,6 @@
   </button>
 </header>
 
-<!-- DRAWER -->
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
     <div class="drawer-avatar">
@@ -62,11 +59,10 @@
     <a onclick="goTo('perfil')"><span class="nav-emoji">👤</span> Meu Perfil</a>
     <a onclick="goTo('sobre')"><span class="nav-emoji">ℹ️</span> Sobre</a>
   </nav>
-  <div class="drawer-foot">v2.4 · Feito com ❤️ para Angatuba</div>
+  <div class="drawer-foot">v2.5 · Feito com ❤️ para Angatuba</div>
 </aside>
 <div class="overlay" id="overlay" onclick="toggleDrawer()"></div>
 
-<!-- CONTEÚDO -->
 <main id="app">
 
   <!-- HOME -->
@@ -83,6 +79,7 @@
       <span>Buscar no Guia de Angatuba...</span>
     </div>
 
+    <!-- BANNERS DE PATROCÍNIO -->
     <div class="banner-carousel" id="bannerCarousel" style="display:none;">
       <div class="banner-track" id="bannerTrack"></div>
       <div class="banner-dots" id="bannerDots"></div>
@@ -107,6 +104,42 @@
       </div>
     </div>
 
+    <!-- CONHEÇA ANGATUBA — cards destaque -->
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <h2>Conheça Angatuba</h2>
+          <p>Turismo e história da cidade</p>
+        </div>
+        <button class="link-btn" onclick="goTo('turismo')">Explorar →</button>
+      </div>
+      <div class="home-turismo-grid">
+        <div class="home-turismo-card" onclick="goTo('pontos')">
+          <div class="home-turismo-icon">🏞️</div>
+          <h3>Pontos<br><span>Turísticos</span></h3>
+        </div>
+        <div class="home-turismo-card" onclick="goTo('historia')">
+          <div class="home-turismo-icon">📖</div>
+          <h3>História<br><span>e Fotos</span></h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRÓXIMOS EVENTOS -->
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <h2>Próximos Eventos</h2>
+          <p>Agenda da cidade</p>
+        </div>
+        <button class="link-btn" onclick="goTo('eventos')">Ver todos →</button>
+      </div>
+      <div class="event-list" id="homeEventos">
+        <p style="text-align:center;color:#94a3b8;padding:20px;">Carregando eventos...</p>
+      </div>
+    </div>
+
+    <!-- DESTAQUES DO COMÉRCIO -->
     <div class="section">
       <div class="section-head">
         <div>
@@ -236,7 +269,7 @@
   <section class="page" id="page-sobre">
     <div class="page-head">
       <h1>Sobre o app</h1>
-      <p>Angatuba App · v2.4</p>
+      <p>Angatuba App · v2.5</p>
     </div>
     <div class="about-card">
       <div class="about-icon">
@@ -263,7 +296,6 @@
 
 </main>
 
-<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
   <button class="nav-btn active" data-page="home" onclick="goTo('home')">
     <span class="nav-icon">🏠</span><span class="nav-label">Início</span>
@@ -282,7 +314,6 @@
   </button>
 </nav>
 
-<!-- MODAL -->
 <div class="modal" id="modalDetalhe">
   <div class="modal-box">
     <div class="modal-handle"></div>
