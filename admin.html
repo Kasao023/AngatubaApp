@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin · Angatuba</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { padding: 0; background: #e2e8f0; display: flex; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .admin-wrapper { width: 100%; max-width: 640px; background: white; min-height: 100vh; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+    .admin-header { background: #0f172a; color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .admin-header h1 { font-size: 20px; font-weight: 800; }
+    .admin-header a { color: #94a3b8; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .login-box { padding: 40px 20px; text-align: center; }
+    .login-box input { width: 100%; max-width: 300px; padding: 14px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 12px; font-family: inherit; }
+    .login-box button { background: #10b981; color: white; border: none; padding: 14px 28px; border-radius: 12px; font-weight: 800; cursor: pointer; width: 100%; max-width: 300px; }
+    .hint { background: #fef3c7; border-left: 3px solid #f59e0b; padding: 10px 12px; border-radius: 8px; font-size: 12px; color: #78350f; margin-bottom: 14px; line-height: 1.5; font-weight: 500; }
+    .hint code { background: rgba(0,0,0,.08); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+    .tabs { display: flex; gap: 8px; padding: 0 20px 12px; }
+    .tab { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: white; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .tab.active { background: #0f172a; color: white; border-color: #0f172a; }
+    .tab-content { display: none; padding: 0 20px 20px; }
+    .tab-content.active { display: block; }
+    .upload-area { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 18px; text-align: center; background: #f8fafc; cursor: pointer; transition: all .2s; }
+    .upload-area:hover { border-color: #10b981; background: #ecfdf5; }
+    .upload-area input[type="file"] { display: none; }
+    .upload-label { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: #475569; font-weight: 600; cursor: pointer; }
+    .upload-label span:first-child { font-size: 26px; }
+    .preview-img { max-width: 100%; max-height: 140px; border-radius: 10px; margin-top: 10px; display: none; }
+    .progress-bar { width: 100%; height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 8px; display: none; }
+    .progress-bar span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #059669); transition: width .3s; }
+    .admin-list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
+    .admin-list-item:last-child { border-bottom: none; }
+    .admin-list-item strong { font-size: 14px; display: block; }
+    .admin-list-item span { font-size: 11px; color: #94a3b8; }
+    .btn-del { background: #fee2e2; color: #ef4444; border: none; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="admin-wrapper">
+  <header class="admin-header">
+    <h1>⚙️ Painel Admin</h1>
+    <a href="index.html" target="_blank">Ver Site ↗</a>
+  </header>
+
+  <!-- LOGIN -->
+  <div id="telaLogin" class="login-box">
+    <h2 style="margin-bottom: 10px; font-size: 18px; font-weight: 800;">Acesso Restrito</h2>
+    <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">Digite a senha para gerenciar.</p>
+    <input type="password" id="senhaAdmin" placeholder="Senha (padrão: 1234)" />
+    <button onclick="fazerLoginAdmin()">Entrar</button>
+  </div>
+
+  <!-- PAINEL -->
+  <div id="painelAdmin" style="display: none;">
+    <div style="padding: 20px 20px 0;">
+      <div class="hint">
+        💡 <strong>Como funciona:</strong> o texto vai para o <b>Realtime Database</b> e a imagem (se escolher) vai para o <b>Firebase Storage</b>. Tudo aparece automaticamente no app em segundos.
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="mostrarTab('banner', this)">🖼️ Banner</button>
+      <button class="tab" onclick="mostrarTab('loja', this)">🏪 Loja</button>
+    </div>
+
+    <!-- ============ TAB BANNER ============ -->
+    <div class="tab-content active" id="tab-banner">
+      <div class="admin-card">
+        <h3>🖼️ Inserir Banner de Patrocínio</h3>
+        <form onsubmit="salvarBanner(event)">
+          <label class="field-label">Título *</label>
+          <input type="text" id="tituloBanner" placeholder="Ex: Pizzaria Bella" required>
+
+          <label class="field-label">Subtítulo *</label>
+          <input type="text" id="subBanner" placeholder="Ex: 20% OFF hoje" required>
+
+          <label class="field-label">Tag *</label>
+          <input type="text" id="tagBanner" placeholder="Ex: PROMOÇÃO" required>
+
+          <label class="field-label">📷 Imagem do banner *</label>
+          <div class="upload-area" onclick="document.getElementById('fileBanner').click()">
+            <label class="upload-label">
+              <span>📤</span>
+              <span id="fileNameBanner">Clique para escolher uma imagem</span>
+            </label>
+            <input type="file" id="fileBanner" accept="image/*" onchange="previewFile(event, 'banner')">
+            <img id="previewBannerImg" class="preview-img">
+          </div>
+
+          <div class="progress-bar" id="progressBanner"><span></span></div>
+          <button type="submit" class="btn-primary" id="btnSalvarBanner" style="width: 100%; margin-top: 8px;">Adicionar Banner</button>
+        </form>
+      </div>
+
+      <div class="admin-card" style="background: #f8fafc;">
+        <h3>📋 Banners Cadastrados</h3>
+        <div id="adminListaBanners">Carregando...</div>
+      </div>
+    </div>
+
+    <!-- ============ TAB LOJA ============ -->
+    <div class="tab-content" id="tab-loja">
+      <div class="admin-card">
+        <h3>🏪 Cadastrar Comércio</h3>
+        <form onsubmit="salvarLoja(event)">
+          <label class="field-label">Nome da loja *</label>
+          <input type="text" id="nomeLoja" placeholder="Ex: Restaurante Sabor da Serra" required>
+
+          <label class="field-label">Categoria *</label>
+          <select id="catLoja" required>
+            <option value="">Selecione...</option>
+            <option value="Restaurantes">Restaurantes</option>
+            <option value="Pizzarias">Pizzarias</option>
+            <option value="Padarias e Confeitarias">Padarias e Confeitarias</option>
+            <option value="Beleza e Estética">Beleza e Estética</option>
+            <option value="Academias">Academias</option>
+            <option value="Pet Shop">Pet Shop</option>
+            <option value="Supermercados">Supermercados</option>
+            <option value="Açougues">Açougues</option>
+            <option value="Auto Elétricas">Auto Elétricas</option>
+            <option value="Bancos">Bancos</option>
+            <option value="Outros">Outros</option>
+          </select>
+
+          <label class="field-label">Descrição curta *</label>
+          <input type="text" id="descLoja" placeholder="Ex: Comida caseira e delivery" required>
+
+          <label class="field-label">Endereço *</label>
+          <input type="text" id="endLoja" placeholder="Rua, número, bairro" required>
+
+          <label class="field-label">Telefone *</label>
+          <input type="text" id="telLoja" placeholder="(15) 99999-9999" required>
+
+          <label class="field-label">WhatsApp (só números, com DDI) *</label>
+          <input type="text" id="wppLoja" placeholder="5515999999999" required>
+
+          <label class="field-label">Emoji (usado se não houver foto)</label>
+          <input type="text" id="emojiLoja" value="🏪">
+
+          <label class="field-label">📷 Foto do comércio (opcional)</label>
+          <div class="upload-area" onclick="document.getElementById('fileLoja').click()">
+            <label class="upload-label">
+              <span>📤</span>
+              <span id="fileNameLoja">Clique para escolher uma foto</span>
+            </label>
+            <input type="file" id="fileLoja" accept="image/*" onchange="previewFile(event, 'loja')">
+            <img id="previewLojaImg" class="preview-img">
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="destaqueLoja"> Exibir em Destaque na Home
+          </label>
+
+          <div class="progress-bar" id="progressLoja"><span></span></div>
+          <button type="submit" class="btn-primary" id="btnSalvarLoja" style="width: 100%; margin-top: 8px;">Cadastrar Comércio</button>
+        </form>
+      </div>
+
+      <div class="admin-card" style="background: #f8fafc;">
+        <h3>📋 Comércios Cadastrados</h3>
+        <div id="adminListaLojas">Carregando...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getDatabase, ref, push, remove, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+  import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC_sqvJvbYApi6hQXXD2CSLjvlLpnR9DLE",
+    authDomain: "meu-amgatuba.firebaseapp.com",
+    databaseURL: "https://meu-amgatuba-default-rtdb.firebaseio.com",
+    projectId: "meu-amgatuba",
+    storageBucket: "meu-amgatuba.appspot.com",
+    messagingSenderId: "707183748607",
+    appId: "1:707183748607:web:531c104195f79e195733ca"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const storage = getStorage(app);
+
+  /* ============ LOGIN ============ */
+  window.fazerLoginAdmin = function() {
+    var senha = document.getElementById('senhaAdmin').value;
+    if (senha === '1234') {
+      sessionStorage.setItem('admin_logado', 'true');
+      mostrarPainel();
+    } else {
+      alert('Senha incorreta!');
+    }
+  };
+
+  function mostrarPainel() {
+    document.getElementById('telaLogin').style.display = 'none';
+    document.getElementById('painelAdmin').style.display = 'block';
+    ouvirBannersAdmin();
+    ouvirLojasAdmin();
+  }
+
+  if (sessionStorage.getItem('admin_logado') === 'true') {
+    mostrarPainel();
+  }
+
+  window.mostrarTab = function(nome, btn) {
+    document.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('active'); });
+    document.querySelectorAll('.tab-content').forEach(function (t) { t.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('tab-' + nome).classList.add('active');
+  };
+
+  /* ============ PREVIEW DE ARQUIVO ============ */
+  window.previewFile = function(e, tipo) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var nomeEl = tipo === 'banner' ? document.getElementById('fileNameBanner') : document.getElementById('fileNameLoja');
+    var imgEl = tipo === 'banner' ? document.getElementById('previewBannerImg') : document.getElementById('previewLojaImg');
+    nomeEl.textContent = file.name;
+    imgEl.src = URL.createObjectURL(file);
+    imgEl.style.display = 'block';
+  };
+
+  /* ============ UPLOAD PARA STORAGE ============ */
+  function uploadImagem(file, pasta, barraId) {
+    return new Promise(function (resolve, reject) {
+      var nomeSeguro = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      var caminho = pasta + '/' + nomeSeguro;
+      var sRef = storageRef(storage, caminho);
+      var task = uploadBytesResumable(sRef, file);
+
+      var barra = document.getElementById(barraId);
+      if (barra) barra.style.display = 'block';
+
+      task.on('state_changed',
+        function (snap) {
+          var pct = (snap.bytesTransferred / snap.totalBytes) * 100;
+          if (barra) barra.querySelector('span').style.width = pct + '%';
+        },
+        function (err) { reject(err); },
+        function () {
+          getDownloadURL(task.snapshot.ref).then(function (url) {
+            if (barra) {
+              barra.style.display = 'none';
+              barra.querySelector('span').style.width = '0%';
+            }
+            resolve(url);
+          }).catch(reject);
+        }
+      );
+    });
+  }
+
+  /* ============ SALVAR BANNER ============ */
+  window.salvarBanner = async function(event) {
+    event.preventDefault();
+    var btn = document.getElementById('btnSalvarBanner');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    try {
+      var fileInput = document.getElementById('fileBanner');
+      if (!fileInput.files || !fileInput.files[0]) {
+        alert('Escolha uma imagem para o banner.');
+        btn.disabled = false;
+        btn.textContent = 'Adicionar Banner';
+        return;
+      }
+
+      btn.textContent = 'Subindo imagem...';
+      var imageUrl = await uploadImagem(fileInput.files[0], 'banners', 'progressBanner');
+
+      btn.textContent = 'Salvando dados...';
+      await push(ref(db, 'banners'), {
+        titulo: document.getElementById('tituloBanner').value,
+        sub: document.getElementById('subBanner').value,
+        tag: document.getElementById('tagBanner').value,
+        image: imageUrl
+      });
+
+      alert('✅ Banner adicionado com sucesso!');
+      document.getElementById('formBanner') ? document.getElementById('formBanner').reset() : null;
+      event.target.reset();
+      document.getElementById('fileNameBanner').textContent = 'Clique para escolher uma imagem';
+      document.getElementById('previewBannerImg').style.display = 'none';
+    } catch (e) {
+      console.error(e);
+      alert('Erro: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Adicionar Banner';
+    }
+  };
+
+  /* ============ SALVAR LOJA ============ */
+  window.salvarLoja = async function(event) {
+    event.preventDefault();
+    var btn = document.getElementById('btnSalvarLoja');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    try {
+      var fileInput = document.getElementById('fileLoja');
+      var imageUrl = '';
+
+      if (fileInput.files && fileInput.files[0]) {
+        btn.textContent = 'Subindo foto...';
+        imageUrl = await uploadImagem(fileInput.files[0], 'lojas', 'progressLoja');
+      }
+
+      btn.textContent = 'Salvando dados...';
+      await push(ref(db, 'lojas'), {
+        id: Date.now(),
+        nome: document.getElementById('nomeLoja').value,
+        categoria: document.getElementById('catLoja').value,
+        descricao: document.getElementById('descLoja').value,
+        endereco: document.getElementById('endLoja').value,
+        telefone: document.getElementById('telLoja').value,
+        whatsapp: document.getElementById('wppLoja').value,
+        emoji: document.getElementById('emojiLoja').value || '🏪',
+        image: imageUrl,
+        destaque: document.getElementById('destaqueLoja').checked
+      });
+
+      alert('✅ Comércio cadastrado com sucesso!');
+      event.target.reset();
+      document.getElementById('emojiLoja').value = '🏪';
+      document.getElementById('fileNameLoja').textContent = 'Clique para escolher uma foto';
+      document.getElementById('previewLojaImg').style.display = 'none';
+    } catch (e) {
+      console.error(e);
+      alert('Erro: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Cadastrar Comércio';
+    }
+  };
+
+  /* ============ LISTAR BANNERS ============ */
+  function ouvirBannersAdmin() {
+    onValue(ref(db, 'banners'), function (snap) {
+      var el = document.getElementById('adminListaBanners');
+      if (!snap.exists()) {
+        el.innerHTML = '<p style="font-size:13px;color:#64748b;">Nenhum banner cadastrado ainda.</p>';
+        return;
+      }
+      var val = snap.val();
+      var html = '';
+      Object.keys(val).forEach(function (key) {
+        var b = val[key];
+        html += '<div class="admin-list-item">' +
+          '<div><strong>' + b.titulo + '</strong><span>' + (b.tag || '') + '</span></div>' +
+          '<button class="btn-del" onclick="window.deletarBanner(\'' + key + '\')">Apagar</button>' +
+          '</div>';
+      });
+      el.innerHTML = html;
+    });
+  }
+
+  /* ============ LISTAR LOJAS ============ */
+  function ouvirLojasAdmin() {
+    onValue(ref(db, 'lojas'), function (snap) {
+      var el = document.getElementById('adminListaLojas');
+      if (!snap.exists()) {
+        el.innerHTML = '<p style="font-size:13px;color:#64748b;">Nenhum comércio cadastrado ainda.</p>';
+        return;
+      }
+      var val = snap.val();
+      var html = '';
+      Object.keys(val).forEach(function (key) {
+        var l = val[key];
+        html += '<div class="admin-list-item">' +
+          '<div><strong>' + l.nome + '</strong><span>' + l.categoria + (l.destaque ? ' ⭐' : '') + '</span></div>' +
+          '<button class="btn-del" onclick="window.deletarLoja(\'' + key + '\')">Apagar</button>' +
+          '</div>';
+      });
+      el.innerHTML = html;
+    });
+  }
+
+  window.deletarBanner = function(key) {
+    if (confirm('Apagar este banner?')) {
+      remove(ref(db, 'banners/' + key)).then(function () { alert('Banner apagado.'); });
+    }
+  };
+
+  window.deletarLoja = function(key) {
+    if (confirm('Apagar esta loja?')) {
+      remove(ref(db, 'lojas/' + key)).then(function () { alert('Loja apagada.'); });
+    }
+  };
+</script>
+</body>
+</html>
