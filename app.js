@@ -84,32 +84,35 @@ function atualizarPerfilSalvo() {
   if (bl) bl.textContent = 'Editar perfil';
 }
 
-/* ---------- CATEGORIAS ---------- */
+/* ---------- CATEGORIAS COM IMAGENS (Unsplash) ---------- */
 var CATEGORIAS = [
-  { nome: "Academias", emoji: "🏋️" },
-  { nome: "Acessórios e Bijuterias", emoji: "💍" },
-  { nome: "Açougues", emoji: "🥩" },
-  { nome: "Artesão", emoji: "🎨" },
-  { nome: "Assistência Técnica", emoji: "🔧" },
-  { nome: "Auto Elétricas", emoji: "🔋" },
-  { nome: "Autoescolas", emoji: "🚗" },
-  { nome: "Bancos", emoji: "🏦" },
-  { nome: "Beleza e Estética", emoji: "💅" },
-  { nome: "Hotéis e Pousadas", emoji: "🏨" },
-  { nome: "Padarias e Confeitarias", emoji: "🥐" },
-  { nome: "Pet Shop", emoji: "🐶" },
-  { nome: "Pizzarias", emoji: "🍕" },
-  { nome: "Postos de Combustível", emoji: "⛽" },
-  { nome: "Restaurantes", emoji: "🍽️" },
-  { nome: "Supermercados", emoji: "🛒" }
+  { nome: "Academias", emoji: "🏋️", img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&q=80" },
+  { nome: "Acessórios e Bijuterias", emoji: "💍", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200&q=80" },
+  { nome: "Açougues", emoji: "🥩", img: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=200&q=80" },
+  { nome: "Artesão", emoji: "🎨", img: "https://images.unsplash.com/photo-1459908676235-d5f02a50184b?w=200&q=80" },
+  { nome: "Assistência Técnica", emoji: "🔧", img: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=200&q=80" },
+  { nome: "Auto Elétricas", emoji: "🔋", img: "https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=200&q=80" },
+  { nome: "Autoescolas", emoji: "🚗", img: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=200&q=80" },
+  { nome: "Bancos", emoji: "🏦", img: "https://images.unsplash.com/photo-1541354329998-f4d9a9f9297f?w=200&q=80" },
+  { nome: "Beleza e Estética", emoji: "💅", img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=200&q=80" },
+  { nome: "Hotéis e Pousadas", emoji: "🏨", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&q=80" },
+  { nome: "Padarias e Confeitarias", emoji: "🥐", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=200&q=80" },
+  { nome: "Pet Shop", emoji: "🐶", img: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=200&q=80" },
+  { nome: "Pizzarias", emoji: "🍕", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=200&q=80" },
+  { nome: "Postos de Combustível", emoji: "⛽", img: "https://images.unsplash.com/photo-1545262810-77515befe149?w=200&q=80" },
+  { nome: "Restaurantes", emoji: "🍽️", img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=200&q=80" },
+  { nome: "Supermercados", emoji: "🛒", img: "https://images.unsplash.com/photo-1601599963565-b7ba29c8e3ff?w=200&q=80" }
 ];
 
 function renderCategorias() {
   var el = document.getElementById('categoryList');
   if (!el) return;
   el.innerHTML = CATEGORIAS.map(function (c) {
+    var imgHtml = c.img
+      ? '<img src="' + c.img + '" alt="' + c.nome + '" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.textContent=\'' + c.emoji + '\'">'
+      : c.emoji;
     return '<div class="category-item" onclick="window.abrirCategoria(\'' + c.nome + '\')">' +
-      '<div class="cat-emoji">' + c.emoji + '</div><span>' + c.nome + '</span></div>';
+      '<div class="cat-emoji">' + imgHtml + '</div><span>' + c.nome + '</span></div>';
   }).join('');
 }
 
@@ -157,7 +160,7 @@ window.abrirCategoriaTurismo = function (nomeCat) {
   setTimeout(function () { window.abrirCategoria(nomeCat); }, 100);
 };
 
-/* ---------- CARDS ---------- */
+/* ---------- CARDS DE LOJA (fallback de imagem) ---------- */
 function storeCardHTML(loja) {
   var thumb = loja.image
     ? '<div class="store-thumb" style="background-image:url(\'' + loja.image + '\');"></div>'
@@ -187,7 +190,7 @@ window.abrirLoja = function (id) {
     topo +
     '<span class="detail-cat">' + l.categoria + '</span>' +
     '<h2 class="detail-title">' + l.nome + '</h2>' +
-    '<p style="font-size:13px;color:#475569;margin-bottom:8px;font-weight:500">' + l.descricao + '</p>' +
+    '<p style="font-size:13px;color:#475569;margin-bottom:12px;font-weight:500">' + l.descricao + '</p>' +
     '<div class="detail-info-row"><strong>📍 Endereço</strong><span>' + l.endereco + '</span></div>' +
     '<div class="detail-info-row"><strong>📞 Telefone</strong><span>' + l.telefone + '</span></div>' +
     '<div class="detail-actions">' +
