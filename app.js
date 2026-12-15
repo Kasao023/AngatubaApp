@@ -1,10 +1,15 @@
 /* =====================================================
    app.js — SHELL DO APP (navegação + UI)
-   NÃO usa Firebase. Carrega como script comum.
-   Todas as funções em window para funcionar no onclick
    ===================================================== */
 
-var DB = { banners: [], lojas: [] };  // será preenchido pelo firebase.js
+var DB = {
+  banners: [],
+  lojas: [],
+  eventos: [],
+  pontos: [],
+  historia: [],
+  emergencia: []
+};
 var catAtiva = null;
 var toastTimer = null;
 
@@ -28,7 +33,6 @@ window.toggleDrawer = function () {
   if (d) d.classList.toggle('open');
   if (o) o.classList.toggle('show');
 };
-
 window.closeDrawer = function () {
   var d = document.getElementById('drawer');
   var o = document.getElementById('overlay');
@@ -46,7 +50,7 @@ window.toast = function (msg) {
   toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
 };
 
-/* ---------- LOGIN SIMPLES ---------- */
+/* ---------- LOGIN ---------- */
 window.fazerLogin = function () {
   var nome = prompt('Digite seu nome:');
   if (!nome) return;
@@ -80,7 +84,7 @@ function atualizarPerfilSalvo() {
   if (bl) bl.textContent = 'Editar perfil';
 }
 
-/* ---------- CATEGORIAS (fixas) ---------- */
+/* ---------- CATEGORIAS ---------- */
 var CATEGORIAS = [
   { nome: "Academias", emoji: "🏋️" },
   { nome: "Acessórios e Bijuterias", emoji: "💍" },
@@ -91,9 +95,11 @@ var CATEGORIAS = [
   { nome: "Autoescolas", emoji: "🚗" },
   { nome: "Bancos", emoji: "🏦" },
   { nome: "Beleza e Estética", emoji: "💅" },
+  { nome: "Hotéis e Pousadas", emoji: "🏨" },
   { nome: "Padarias e Confeitarias", emoji: "🥐" },
   { nome: "Pet Shop", emoji: "🐶" },
   { nome: "Pizzarias", emoji: "🍕" },
+  { nome: "Postos de Combustível", emoji: "⛽" },
   { nome: "Restaurantes", emoji: "🍽️" },
   { nome: "Supermercados", emoji: "🛒" }
 ];
@@ -151,7 +157,7 @@ window.abrirCategoriaTurismo = function (nomeCat) {
   setTimeout(function () { window.abrirCategoria(nomeCat); }, 100);
 };
 
-/* ---------- CARD DE LOJA (usado pelo firebase.js também) ---------- */
+/* ---------- CARDS ---------- */
 function storeCardHTML(loja) {
   var thumb = loja.image
     ? '<div class="store-thumb" style="background-image:url(\'' + loja.image + '\');"></div>'
@@ -195,45 +201,45 @@ window.fecharModal = function () {
   document.getElementById('modalDetalhe').classList.remove('open');
 };
 
-/* ---------- EVENTOS E EMERGÊNCIA (fixos) ---------- */
-var EVENTOS = [
-  { id: 1, titulo: "Festival Gastronômico", local: "Praça Central", dia: "15", mes: "MAR" },
-  { id: 2, titulo: "Feira do Produtor", local: "Mercado Municipal", dia: "22", mes: "FEV" },
-  { id: 3, titulo: "Aniversário da Cidade", local: "Centro", dia: "20", mes: "MAI" }
-];
-
-var EMERGENCIA = [
-  { nome: "Polícia Militar", numero: "190", icon: "🚔" },
-  { nome: "SAMU", numero: "192", icon: "🚑" },
-  { nome: "Bombeiros", numero: "193", icon: "🚒" },
-  { nome: "Defesa Civil", numero: "199", icon: "🛡️" }
-];
-
-function renderEventos() {
-  var el = document.getElementById('listaEventos');
-  if (!el) return;
-  el.innerHTML = EVENTOS.map(function (e) {
-    return '<div class="event-card"><div class="event-date"><div class="day">' + e.dia +
-      '</div><div class="month">' + e.mes + '</div></div><div class="event-body">' +
-      '<h4>' + e.titulo + '</h4><p>📍 ' + e.local + '</p></div></div>';
-  }).join('');
+function eventCardHTML(e) {
+  return '<div class="event-card">' +
+    '<div class="event-date">' +
+      '<div class="day">' + (e.dia || '') + '</div>' +
+      '<div class="month">' + (e.mes || '') + '</div>' +
+    '</div>' +
+    '<div class="event-body">' +
+      '<h4>' + (e.titulo || '') + '</h4>' +
+      '<p>📍 ' + (e.local || '') + '</p>' +
+    '</div></div>';
 }
+window.eventCardHTML = eventCardHTML;
 
-function renderEmergencia() {
-  var el = document.getElementById('listaEmergencia');
-  if (!el) return;
-  el.innerHTML = EMERGENCIA.map(function (e) {
-    return '<div class="emergency-card" onclick="window.location.href=\'tel:' + e.numero.replace(/\D/g, '') + '\'">' +
-      '<div class="emergency-icon">' + e.icon + '</div>' +
-      '<div><strong>' + e.nome + '</strong><span>' + e.numero + '</span></div></div>';
-  }).join('');
+function pontoCardHTML(p) {
+  var img = p.image
+    ? '<img src="' + p.image + '" alt="' + (p.titulo || '') + '" loading="lazy">'
+    : '';
+  return '<div class="news-card">' +
+    img +
+    '<div class="news-body">' +
+      (p.tag ? '<span class="news-tag">' + p.tag + '</span>' : '') +
+      '<h4>' + (p.titulo || '') + '</h4>' +
+      '<p>' + (p.descricao || '') + '</p>' +
+    '</div></div>';
 }
+window.pontoCardHTML = pontoCardHTML;
+
+function emergenciaCardHTML(e) {
+  var numDigits = (e.numero || '').replace(/\D/g, '');
+  return '<div class="emergency-card" onclick="window.location.href=\'tel:' + numDigits + '\'">' +
+    '<div class="emergency-icon">' + (e.icon || '🚨') + '</div>' +
+    '<div><strong>' + (e.nome || '') + '</strong><span>' + (e.numero || '') + '</span></div>' +
+  '</div>';
+}
+window.emergenciaCardHTML = emergenciaCardHTML;
 
 /* ---------- INIT ---------- */
 document.addEventListener('DOMContentLoaded', function () {
   atualizarSaudacao();
   atualizarPerfilSalvo();
   renderCategorias();
-  renderEventos();
-  renderEmergencia();
 });

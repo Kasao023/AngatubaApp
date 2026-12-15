@@ -16,9 +16,8 @@
     .login-box input { width: 100%; max-width: 300px; padding: 14px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 12px; font-family: inherit; }
     .login-box button { background: #10b981; color: white; border: none; padding: 14px 28px; border-radius: 12px; font-weight: 800; cursor: pointer; width: 100%; max-width: 300px; }
     .hint { background: #fef3c7; border-left: 3px solid #f59e0b; padding: 10px 12px; border-radius: 8px; font-size: 12px; color: #78350f; margin-bottom: 14px; line-height: 1.5; font-weight: 500; }
-    .hint code { background: rgba(0,0,0,.08); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
-    .tabs { display: flex; gap: 8px; padding: 0 20px 12px; }
-    .tab { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: white; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 20px 12px; }
+    .tab { flex: 1 1 30%; padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1; background: white; font-weight: 700; font-size: 12px; cursor: pointer; font-family: inherit; }
     .tab.active { background: #0f172a; color: white; border-color: #0f172a; }
     .tab-content { display: none; padding: 0 20px 20px; }
     .tab-content.active { display: block; }
@@ -57,16 +56,20 @@
   <div id="painelAdmin" style="display: none;">
     <div style="padding: 20px 20px 0;">
       <div class="hint">
-        💡 <strong>Como funciona:</strong> o texto vai para o <b>Realtime Database</b> e a imagem (se escolher) vai para o <b>Firebase Storage</b>. Tudo aparece automaticamente no app em segundos.
+        💡 <strong>Como funciona:</strong> o texto vai para o <b>Realtime Database</b> e a imagem vai para o <b>Firebase Storage</b>. Tudo aparece automaticamente no app em segundos.
       </div>
     </div>
 
     <div class="tabs">
       <button class="tab active" onclick="mostrarTab('banner', this)">🖼️ Banner</button>
       <button class="tab" onclick="mostrarTab('loja', this)">🏪 Loja</button>
+      <button class="tab" onclick="mostrarTab('evento', this)">📅 Evento</button>
+      <button class="tab" onclick="mostrarTab('ponto', this)">🏞️ Turismo</button>
+      <button class="tab" onclick="mostrarTab('historia', this)">📖 História</button>
+      <button class="tab" onclick="mostrarTab('emergencia', this)">🚑 Emergência</button>
     </div>
 
-    <!-- ============ TAB BANNER ============ -->
+    <!-- ============ BANNER ============ -->
     <div class="tab-content active" id="tab-banner">
       <div class="admin-card">
         <h3>🖼️ Inserir Banner de Patrocínio</h3>
@@ -101,7 +104,7 @@
       </div>
     </div>
 
-    <!-- ============ TAB LOJA ============ -->
+    <!-- ============ LOJA ============ -->
     <div class="tab-content" id="tab-loja">
       <div class="admin-card">
         <h3>🏪 Cadastrar Comércio</h3>
@@ -122,6 +125,8 @@
             <option value="Açougues">Açougues</option>
             <option value="Auto Elétricas">Auto Elétricas</option>
             <option value="Bancos">Bancos</option>
+            <option value="Hotéis e Pousadas">Hotéis e Pousadas</option>
+            <option value="Postos de Combustível">Postos de Combustível</option>
             <option value="Outros">Outros</option>
           </select>
 
@@ -164,6 +169,122 @@
         <div id="adminListaLojas">Carregando...</div>
       </div>
     </div>
+
+    <!-- ============ EVENTO ============ -->
+    <div class="tab-content" id="tab-evento">
+      <div class="admin-card">
+        <h3>📅 Cadastrar Evento</h3>
+        <form onsubmit="salvarEvento(event)">
+          <label class="field-label">Título do evento *</label>
+          <input type="text" id="tituloEvento" placeholder="Ex: Festival Gastronômico" required>
+
+          <label class="field-label">Local *</label>
+          <input type="text" id="localEvento" placeholder="Ex: Praça Central" required>
+
+          <label class="field-label">Dia (número) *</label>
+          <input type="text" id="diaEvento" placeholder="Ex: 15" maxlength="2" required>
+
+          <label class="field-label">Mês (3 letras maiúsculas) *</label>
+          <input type="text" id="mesEvento" placeholder="Ex: MAR" maxlength="3" required>
+
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">Adicionar Evento</button>
+        </form>
+      </div>
+
+      <div class="admin-card" style="background: #f8fafc;">
+        <h3>📋 Eventos Cadastrados</h3>
+        <div id="adminListaEventos">Carregando...</div>
+      </div>
+    </div>
+
+    <!-- ============ PONTO TURÍSTICO ============ -->
+    <div class="tab-content" id="tab-ponto">
+      <div class="admin-card">
+        <h3>🏞️ Cadastrar Ponto Turístico</h3>
+        <form onsubmit="salvarPonto(event)">
+          <label class="field-label">Título *</label>
+          <input type="text" id="tituloPonto" placeholder="Ex: Represa de Jurumirim" required>
+
+          <label class="field-label">Descrição *</label>
+          <textarea id="descPonto" placeholder="Descreva o ponto turístico..." required></textarea>
+
+          <label class="field-label">📷 Imagem (opcional)</label>
+          <div class="upload-area" onclick="document.getElementById('filePonto').click()">
+            <label class="upload-label">
+              <span>📤</span>
+              <span id="fileNamePonto">Clique para escolher uma imagem</span>
+            </label>
+            <input type="file" id="filePonto" accept="image/*" onchange="previewFile(event, 'ponto')">
+            <img id="previewPontoImg" class="preview-img">
+          </div>
+
+          <div class="progress-bar" id="progressPonto"><span></span></div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">Adicionar Ponto Turístico</button>
+        </form>
+      </div>
+
+      <div class="admin-card" style="background: #f8fafc;">
+        <h3>📋 Pontos Turísticos Cadastrados</h3>
+        <div id="adminListaPontos">Carregando...</div>
+      </div>
+    </div>
+
+    <!-- ============ HISTÓRIA ============ -->
+    <div class="tab-content" id="tab-historia">
+      <div class="admin-card">
+        <h3>📖 Cadastrar História / Foto</h3>
+        <form onsubmit="salvarHistoria(event)">
+          <label class="field-label">Título *</label>
+          <input type="text" id="tituloHistoria" placeholder="Ex: Fundação da cidade" required>
+
+          <label class="field-label">Descrição *</label>
+          <textarea id="descHistoria" placeholder="Conte a história..." required></textarea>
+
+          <label class="field-label">📷 Imagem (opcional)</label>
+          <div class="upload-area" onclick="document.getElementById('fileHistoria').click()">
+            <label class="upload-label">
+              <span>📤</span>
+              <span id="fileNameHistoria">Clique para escolher uma imagem</span>
+            </label>
+            <input type="file" id="fileHistoria" accept="image/*" onchange="previewFile(event, 'historia')">
+            <img id="previewHistoriaImg" class="preview-img">
+          </div>
+
+          <div class="progress-bar" id="progressHistoria"><span></span></div>
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">Adicionar História</button>
+        </form>
+      </div>
+
+      <div class="admin-card" style="background: #f8fafc;">
+        <h3>📋 Histórias Cadastradas</h3>
+        <div id="adminListaHistoria">Carregando...</div>
+      </div>
+    </div>
+
+    <!-- ============ EMERGÊNCIA ============ -->
+    <div class="tab-content" id="tab-emergencia">
+      <div class="admin-card">
+        <h3>🚑 Cadastrar Telefone de Emergência</h3>
+        <form onsubmit="salvarEmergencia(event)">
+          <label class="field-label">Nome *</label>
+          <input type="text" id="nomeEmergencia" placeholder="Ex: Polícia Militar" required>
+
+          <label class="field-label">Número *</label>
+          <input type="text" id="numEmergencia" placeholder="Ex: 190" required>
+
+          <label class="field-label">Emoji do ícone</label>
+          <input type="text" id="iconEmergencia" value="🚨">
+
+          <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">Adicionar Emergência</button>
+        </form>
+      </div>
+
+      <div class="admin-card" style="background: #f8fafc;">
+        <h3>📋 Telefones Cadastrados</h3>
+        <div id="adminListaEmergencia">Carregando...</div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -200,8 +321,12 @@
   function mostrarPainel() {
     document.getElementById('telaLogin').style.display = 'none';
     document.getElementById('painelAdmin').style.display = 'block';
-    ouvirBannersAdmin();
-    ouvirLojasAdmin();
+    ouvirBanners();
+    ouvirLojas();
+    ouvirEventos();
+    ouvirPontos();
+    ouvirHistoria();
+    ouvirEmergencia();
   }
 
   if (sessionStorage.getItem('admin_logado') === 'true') {
@@ -215,18 +340,25 @@
     document.getElementById('tab-' + nome).classList.add('active');
   };
 
-  /* ============ PREVIEW DE ARQUIVO ============ */
+  /* ============ PREVIEW ============ */
   window.previewFile = function(e, tipo) {
     var file = e.target.files[0];
     if (!file) return;
-    var nomeEl = tipo === 'banner' ? document.getElementById('fileNameBanner') : document.getElementById('fileNameLoja');
-    var imgEl = tipo === 'banner' ? document.getElementById('previewBannerImg') : document.getElementById('previewLojaImg');
-    nomeEl.textContent = file.name;
-    imgEl.src = URL.createObjectURL(file);
-    imgEl.style.display = 'block';
+    var map = {
+      banner: { nome: 'fileNameBanner', img: 'previewBannerImg' },
+      loja: { nome: 'fileNameLoja', img: 'previewLojaImg' },
+      ponto: { nome: 'fileNamePonto', img: 'previewPontoImg' },
+      historia: { nome: 'fileNameHistoria', img: 'previewHistoriaImg' }
+    };
+    var t = map[tipo];
+    if (!t) return;
+    document.getElementById(t.nome).textContent = file.name;
+    var img = document.getElementById(t.img);
+    img.src = URL.createObjectURL(file);
+    img.style.display = 'block';
   };
 
-  /* ============ UPLOAD PARA STORAGE ============ */
+  /* ============ UPLOAD ============ */
   function uploadImagem(file, pasta, barraId) {
     return new Promise(function (resolve, reject) {
       var nomeSeguro = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -256,7 +388,7 @@
     });
   }
 
-  /* ============ SALVAR BANNER ============ */
+  /* ============ BANNER ============ */
   window.salvarBanner = async function(event) {
     event.preventDefault();
     var btn = document.getElementById('btnSalvarBanner');
@@ -284,7 +416,6 @@
       });
 
       alert('✅ Banner adicionado com sucesso!');
-      document.getElementById('formBanner') ? document.getElementById('formBanner').reset() : null;
       event.target.reset();
       document.getElementById('fileNameBanner').textContent = 'Clique para escolher uma imagem';
       document.getElementById('previewBannerImg').style.display = 'none';
@@ -297,7 +428,7 @@
     }
   };
 
-  /* ============ SALVAR LOJA ============ */
+  /* ============ LOJA ============ */
   window.salvarLoja = async function(event) {
     event.preventDefault();
     var btn = document.getElementById('btnSalvarLoja');
@@ -307,7 +438,6 @@
     try {
       var fileInput = document.getElementById('fileLoja');
       var imageUrl = '';
-
       if (fileInput.files && fileInput.files[0]) {
         btn.textContent = 'Subindo foto...';
         imageUrl = await uploadImagem(fileInput.files[0], 'lojas', 'progressLoja');
@@ -341,57 +471,223 @@
     }
   };
 
-  /* ============ LISTAR BANNERS ============ */
-  function ouvirBannersAdmin() {
+  /* ============ EVENTO ============ */
+  window.salvarEvento = async function(event) {
+    event.preventDefault();
+    var btn = event.target.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Salvando...';
+
+    try {
+      await push(ref(db, 'eventos'), {
+        titulo: document.getElementById('tituloEvento').value,
+        local: document.getElementById('localEvento').value,
+        dia: document.getElementById('diaEvento').value,
+        mes: document.getElementById('mesEvento').value.toUpperCase()
+      });
+      alert('✅ Evento cadastrado!');
+      event.target.reset();
+    } catch (e) {
+      console.error(e);
+      alert('Erro: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Adicionar Evento';
+    }
+  };
+
+  /* ============ PONTO TURÍSTICO ============ */
+  window.salvarPonto = async function(event) {
+    event.preventDefault();
+    var btn = event.target.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    try {
+      var fileInput = document.getElementById('filePonto');
+      var imageUrl = '';
+      if (fileInput.files && fileInput.files[0]) {
+        btn.textContent = 'Subindo imagem...';
+        imageUrl = await uploadImagem(fileInput.files[0], 'pontos', 'progressPonto');
+      }
+
+      btn.textContent = 'Salvando...';
+      await push(ref(db, 'pontos'), {
+        titulo: document.getElementById('tituloPonto').value,
+        descricao: document.getElementById('descPonto').value,
+        tag: 'Turismo',
+        image: imageUrl
+      });
+
+      alert('✅ Ponto turístico cadastrado!');
+      event.target.reset();
+      document.getElementById('fileNamePonto').textContent = 'Clique para escolher uma imagem';
+      document.getElementById('previewPontoImg').style.display = 'none';
+    } catch (e) {
+      console.error(e);
+      alert('Erro: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Adicionar Ponto Turístico';
+    }
+  };
+
+  /* ============ HISTÓRIA ============ */
+  window.salvarHistoria = async function(event) {
+    event.preventDefault();
+    var btn = event.target.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    try {
+      var fileInput = document.getElementById('fileHistoria');
+      var imageUrl = '';
+      if (fileInput.files && fileInput.files[0]) {
+        btn.textContent = 'Subindo imagem...';
+        imageUrl = await uploadImagem(fileInput.files[0], 'historia', 'progressHistoria');
+      }
+
+      btn.textContent = 'Salvando...';
+      await push(ref(db, 'historia'), {
+        titulo: document.getElementById('tituloHistoria').value,
+        descricao: document.getElementById('descHistoria').value,
+        tag: 'História',
+        image: imageUrl
+      });
+
+      alert('✅ História cadastrada!');
+      event.target.reset();
+      document.getElementById('fileNameHistoria').textContent = 'Clique para escolher uma imagem';
+      document.getElementById('previewHistoriaImg').style.display = 'none';
+    } catch (e) {
+      console.error(e);
+      alert('Erro: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Adicionar História';
+    }
+  };
+
+  /* ============ EMERGÊNCIA ============ */
+  window.salvarEmergencia = async function(event) {
+    event.preventDefault();
+    var btn = event.target.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Salvando...';
+
+    try {
+      await push(ref(db, 'emergencia'), {
+        nome: document.getElementById('nomeEmergencia').value,
+        numero: document.getElementById('numEmergencia').value,
+        icon: document.getElementById('iconEmergencia').value || '🚨'
+      });
+      alert('✅ Telefone cadastrado!');
+      event.target.reset();
+      document.getElementById('iconEmergencia').value = '🚨';
+    } catch (e) {
+      console.error(e);
+      alert('Erro: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Adicionar Emergência';
+    }
+  };
+
+  /* ============ LISTAS ============ */
+  function ouvirBanners() {
     onValue(ref(db, 'banners'), function (snap) {
       var el = document.getElementById('adminListaBanners');
-      if (!snap.exists()) {
-        el.innerHTML = '<p style="font-size:13px;color:#64748b;">Nenhum banner cadastrado ainda.</p>';
-        return;
-      }
+      if (!snap.exists()) { el.innerHTML = '<p style="font-size:13px;color:#64748b;">Nenhum banner cadastrado.</p>'; return; }
       var val = snap.val();
       var html = '';
       Object.keys(val).forEach(function (key) {
         var b = val[key];
-        html += '<div class="admin-list-item">' +
-          '<div><strong>' + b.titulo + '</strong><span>' + (b.tag || '') + '</span></div>' +
-          '<button class="btn-del" onclick="window.deletarBanner(\'' + key + '\')">Apagar</button>' +
-          '</div>';
+        html += '<div class="admin-list-item"><div><strong>' + b.titulo + '</strong><span>' + (b.tag || '') + '</span></div>' +
+          '<button class="btn-del" onclick="window.deletar(\'banners\',\'' + key + '\')">Apagar</button></div>';
       });
       el.innerHTML = html;
     });
   }
 
-  /* ============ LISTAR LOJAS ============ */
-  function ouvirLojasAdmin() {
+  function ouvirLojas() {
     onValue(ref(db, 'lojas'), function (snap) {
       var el = document.getElementById('adminListaLojas');
-      if (!snap.exists()) {
-        el.innerHTML = '<p style="font-size:13px;color:#64748b;">Nenhum comércio cadastrado ainda.</p>';
-        return;
-      }
+      if (!snap.exists()) { el.innerHTML = '<p style="font-size:13px;color:#64748b;">Nenhum comércio cadastrado.</p>'; return; }
       var val = snap.val();
       var html = '';
       Object.keys(val).forEach(function (key) {
         var l = val[key];
-        html += '<div class="admin-list-item">' +
-          '<div><strong>' + l.nome + '</strong><span>' + l.categoria + (l.destaque ? ' ⭐' : '') + '</span></div>' +
-          '<button class="btn-del" onclick="window.deletarLoja(\'' + key + '\')">Apagar</button>' +
-          '</div>';
+        html += '<div class="admin-list-item"><div><strong>' + l.nome + '</strong><span>' + l.categoria + (l.destaque ? ' ⭐' : '') + '</span></div>' +
+          '<button class="btn-del" onclick="window.deletar(\'lojas\',\'' + key + '\')">Apagar</button></div>';
       });
       el.innerHTML = html;
     });
   }
 
-  window.deletarBanner = function(key) {
-    if (confirm('Apagar este banner?')) {
-      remove(ref(db, 'banners/' + key)).then(function () { alert('Banner apagado.'); });
-    }
-  };
+  function ouvirEventos() {
+    onValue(ref(db, 'eventos'), function (snap) {
+      var el = document.getElementById('adminListaEventos');
+      if (!snap.exists()) { el.innerHTML = '<p style="font-size:13px;color:#64748b;">Nenhum evento cadastrado.</p>'; return; }
+      var val = snap.val();
+      var html = '';
+      Object.keys(val).forEach(function (key) {
+        var e = val[key];
+        html += '<div class="admin-list-item"><div><strong>' + e.titulo + '</strong><span>' + e.dia + ' ' + e.mes + ' · ' + e.local + '</span></div>' +
+          '<button class="btn-del" onclick="window.deletar(\'eventos\',\'' + key + '\')">Apagar</button></div>';
+      });
+      el.innerHTML = html;
+    });
+  }
 
-  window.deletarLoja = function(key) {
-    if (confirm('Apagar esta loja?')) {
-      remove(ref(db, 'lojas/' + key)).then(function () { alert('Loja apagada.'); });
+  function ouvirPontos() {
+    onValue(ref(db, 'pontos'), function (snap) {
+      var el = document.getElementById('adminListaPontos');
+      if (!snap.exists()) { el.innerHTML = '<p style="font-size:13px;color:#64748b;">Nenhum ponto cadastrado.</p>'; return; }
+      var val = snap.val();
+      var html = '';
+      Object.keys(val).forEach(function (key) {
+        var p = val[key];
+        html += '<div class="admin-list-item"><div><strong>' + p.titulo + '</strong><span>Turismo</span></div>' +
+          '<button class="btn-del" onclick="window.deletar(\'pontos\',\'' + key + '\')">Apagar</button></div>';
+      });
+      el.innerHTML = html;
+    });
+  }
+
+  function ouvirHistoria() {
+    onValue(ref(db, 'historia'), function (snap) {
+      var el = document.getElementById('adminListaHistoria');
+      if (!snap.exists()) { el.innerHTML = '<p style="font-size:13px;color:#64748b;">Nenhuma história cadastrada.</p>'; return; }
+      var val = snap.val();
+      var html = '';
+      Object.keys(val).forEach(function (key) {
+        var h = val[key];
+        html += '<div class="admin-list-item"><div><strong>' + h.titulo + '</strong><span>História</span></div>' +
+          '<button class="btn-del" onclick="window.deletar(\'historia\',\'' + key + '\')">Apagar</button></div>';
+      });
+      el.innerHTML = html;
+    });
+  }
+
+  function ouvirEmergencia() {
+    onValue(ref(db, 'emergencia'), function (snap) {
+      var el = document.getElementById('adminListaEmergencia');
+      if (!snap.exists()) { el.innerHTML = '<p style="font-size:13px;color:#64748b;">Nenhum telefone cadastrado.</p>'; return; }
+      var val = snap.val();
+      var html = '';
+      Object.keys(val).forEach(function (key) {
+        var e = val[key];
+        html += '<div class="admin-list-item"><div><strong>' + e.nome + '</strong><span>' + e.numero + '</span></div>' +
+          '<button class="btn-del" onclick="window.deletar(\'emergencia\',\'' + key + '\')">Apagar</button></div>';
+      });
+      el.innerHTML = html;
+    });
+  }
+
+  /* ============ DELETAR (genérico) ============ */
+  window.deletar = function(no, key) {
+    if (confirm('Apagar este item?')) {
+      remove(ref(db, no + '/' + key)).then(function () { alert('Apagado.'); });
     }
   };
 </script>

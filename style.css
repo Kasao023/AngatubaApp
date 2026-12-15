@@ -149,6 +149,16 @@ body {
 .emergency-card strong { font-size: 14px; font-weight: 700; display: block; }
 .emergency-card span { font-size: 12px; color: var(--text-2); font-weight: 600; }
 
+/* NEWS CARD (usado em Pontos Turísticos e História) */
+.news-list { display: flex; flex-direction: column; gap: 14px; }
+.news-list.padded { padding: 0 20px; }
+.news-card { background: white; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-xs); }
+.news-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.news-card .news-body { padding: 14px 16px; }
+.news-card .news-tag { display: inline-block; background: rgba(15,23,42,.06); color: var(--text); font-size: 9px; font-weight: 800; padding: 4px 10px; border-radius: 99px; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+.news-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 5px; line-height: 1.35; }
+.news-card p { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+
 /* SOBRE & PERFIL */
 .about-card { margin: 0 20px 20px; background: white; border-radius: var(--radius); padding: 28px 24px; text-align: center; border: 1px solid var(--border); }
 .about-icon { width: 72px; height: 72px; border-radius: 22px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 18px; }
@@ -191,8 +201,9 @@ body {
 .admin-card { background: white; border-radius: var(--radius); padding: 20px; margin-bottom: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-xs); }
 .admin-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .admin-card form { display: flex; flex-direction: column; gap: 10px; }
-.admin-card input[type="text"], .admin-card input[type="url"], .admin-card select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 14px; outline: none; background: #f8fafc; }
-.admin-card input:focus, .admin-card select:focus { border-color: var(--accent); background: white; }
+.admin-card input[type="text"], .admin-card input[type="url"], .admin-card select, .admin-card textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 14px; outline: none; background: #f8fafc; }
+.admin-card input:focus, .admin-card select:focus, .admin-card textarea:focus { border-color: var(--accent); background: white; }
+.admin-card textarea { resize: vertical; min-height: 70px; }
 .checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-2); cursor: pointer; }
 .field-label { font-size: 12px; font-weight: 700; color: var(--text-2); margin-bottom: 2px; display: block; }
 

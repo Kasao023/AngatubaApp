@@ -53,7 +53,7 @@
     <a onclick="goTo('perfil')"><span class="nav-emoji">👤</span> Meu Perfil</a>
     <a onclick="goTo('sobre')"><span class="nav-emoji">ℹ️</span> Sobre</a>
   </nav>
-  <div class="drawer-foot">v2.2 · Feito com ❤️ para Angatuba</div>
+  <div class="drawer-foot">v2.3 · Feito com ❤️ para Angatuba</div>
 </aside>
 <div class="overlay" id="overlay" onclick="toggleDrawer()"></div>
 
@@ -143,10 +143,10 @@
     </div>
     
     <div class="turismo-cards-grid">
-      <div class="turismo-card" onclick="toast('Em breve: Pontos Turísticos')">
+      <div class="turismo-card" onclick="goTo('pontos')">
         <h3>PONTOS<br><span>TURÍSTICOS</span></h3>
       </div>
-      <div class="turismo-card" onclick="toast('Em breve: História e Fotos')">
+      <div class="turismo-card" onclick="goTo('historia')">
         <h3>HISTÓRIA<br><span>E FOTOS</span></h3>
       </div>
     </div>
@@ -166,11 +166,11 @@
         <div class="info-icon">🍽️</div>
         <h4>ONDE<br><span>COMER</span></h4>
       </div>
-      <div class="info-card" onclick="toast('Em breve: Onde Dormir')">
+      <div class="info-card" onclick="abrirCategoriaTurismo('Hotéis e Pousadas')">
         <div class="info-icon">🏨</div>
         <h4>ONDE<br><span>DORMIR</span></h4>
       </div>
-      <div class="info-card" onclick="toast('Em breve: Postos')">
+      <div class="info-card" onclick="abrirCategoriaTurismo('Postos de Combustível')">
         <div class="info-icon">⛽</div>
         <h4>POSTOS<br><span>COMBUSTÍVEL</span></h4>
       </div>
@@ -180,6 +180,26 @@
       <h2>TELEFONES<br><span>DE EMERGÊNCIA</span></h2>
       <div class="alert-icon">⚠️</div>
     </div>
+    <div style="height:24px"></div>
+  </section>
+
+  <!-- PONTOS TURÍSTICOS -->
+  <section class="page" id="page-pontos">
+    <div class="page-head">
+      <h1>Pontos Turísticos</h1>
+      <p>Descubra os lugares incríveis de Angatuba</p>
+    </div>
+    <div class="news-list padded" id="listaPontos"></div>
+    <div style="height:24px"></div>
+  </section>
+
+  <!-- HISTÓRIA -->
+  <section class="page" id="page-historia">
+    <div class="page-head">
+      <h1>História e Fotos</h1>
+      <p>Conheça a história da nossa cidade</p>
+    </div>
+    <div class="news-list padded" id="listaHistoria"></div>
     <div style="height:24px"></div>
   </section>
 
@@ -206,7 +226,7 @@
   <section class="page" id="page-sobre">
     <div class="page-head">
       <h1>Sobre o app</h1>
-      <p>Angatuba App · v2.2</p>
+      <p>Angatuba App · v2.3</p>
     </div>
     <div class="about-card">
       <div class="about-icon">🏙️</div>
@@ -259,10 +279,7 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- 1) SHELL: navegação pura, SEM firebase. Carrega PRIMEIRO e funciona sempre -->
 <script src="app.js"></script>
-
-<!-- 2) FIREBASE: só busca dados e renderiza. Carrega depois -->
 <script type="module" src="firebase.js"></script>
 
 <script>
