@@ -59,7 +59,7 @@
     <a onclick="goTo('perfil')"><span class="nav-emoji">👤</span> Meu Perfil</a>
     <a onclick="goTo('sobre')"><span class="nav-emoji">ℹ️</span> Sobre</a>
   </nav>
-  <div class="drawer-foot">v2.5 · Feito com ❤️ para Angatuba</div>
+  <div class="drawer-foot">v2.6 · Feito com ❤️ para Angatuba</div>
 </aside>
 <div class="overlay" id="overlay" onclick="toggleDrawer()"></div>
 
@@ -67,10 +67,14 @@
 
   <!-- HOME -->
   <section class="page active" id="page-home">
-    <div class="greeting">
-      <div>
+
+    <!-- HERO BANNER -->
+    <div class="hero-home">
+      <div class="hero-home-bg"></div>
+      <div class="hero-home-content">
         <p id="greetingText">Olá, bem-vindo 👋</p>
         <h1>Angatuba</h1>
+        <p class="hero-home-sub">A cidade na palma da mão</p>
       </div>
     </div>
 
@@ -79,32 +83,54 @@
       <span>Buscar no Guia de Angatuba...</span>
     </div>
 
-    <!-- BANNERS DE PATROCÍNIO -->
+    <!-- BANNERS PATROCÍNIO -->
     <div class="banner-carousel" id="bannerCarousel" style="display:none;">
       <div class="banner-track" id="bannerTrack"></div>
       <div class="banner-dots" id="bannerDots"></div>
     </div>
 
+    <!-- ATALHOS COM IMAGENS (SVG inline em círculos) -->
     <div class="quick-grid">
       <div class="quick-item" onclick="goTo('guia')">
-        <div class="quick-icon icon-rose">🏪</div>
+        <div class="quick-icon icon-rose">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
         <span>Guia</span>
       </div>
       <div class="quick-item" onclick="goTo('eventos')">
-        <div class="quick-icon icon-blue">📅</div>
+        <div class="quick-icon icon-blue">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
         <span>Eventos</span>
       </div>
       <div class="quick-item" onclick="goTo('turismo')">
-        <div class="quick-icon icon-teal">🏞️</div>
+        <div class="quick-icon icon-teal">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
         <span>Turismo</span>
       </div>
       <div class="quick-item" onclick="goTo('emergencia')">
-        <div class="quick-icon icon-red">🚑</div>
+        <div class="quick-icon icon-red">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
         <span>Emergência</span>
       </div>
     </div>
 
-    <!-- CONHEÇA ANGATUBA — cards destaque -->
+    <!-- CONHEÇA ANGATUBA -->
     <div class="section">
       <div class="section-head">
         <div>
@@ -114,13 +140,17 @@
         <button class="link-btn" onclick="goTo('turismo')">Explorar →</button>
       </div>
       <div class="home-turismo-grid">
-        <div class="home-turismo-card" onclick="goTo('pontos')">
-          <div class="home-turismo-icon">🏞️</div>
-          <h3>Pontos<br><span>Turísticos</span></h3>
+        <div class="home-turismo-card" onclick="goTo('pontos')" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80')">
+          <div class="home-turismo-overlay"></div>
+          <div class="home-turismo-content">
+            <h3>Pontos<br><span>Turísticos</span></h3>
+          </div>
         </div>
-        <div class="home-turismo-card" onclick="goTo('historia')">
-          <div class="home-turismo-icon">📖</div>
-          <h3>História<br><span>e Fotos</span></h3>
+        <div class="home-turismo-card" onclick="goTo('historia')" style="background-image:url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80')">
+          <div class="home-turismo-overlay"></div>
+          <div class="home-turismo-content">
+            <h3>História<br><span>e Fotos</span></h3>
+          </div>
         </div>
       </div>
     </div>
@@ -139,7 +169,7 @@
       </div>
     </div>
 
-    <!-- DESTAQUES DO COMÉRCIO -->
+    <!-- DESTAQUES COMÉRCIO -->
     <div class="section">
       <div class="section-head">
         <div>
@@ -155,20 +185,17 @@
     <div style="height:24px"></div>
   </section>
 
-  <!-- GUIA DE ANGATUBA -->
+  <!-- GUIA -->
   <section class="page" id="page-guia">
     <div class="page-head">
       <h1>Guia de Angatuba</h1>
       <p>Encontre o comércio local</p>
     </div>
-    
     <div class="search-wrap">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input type="text" id="searchGuia" placeholder="Buscar loja..." oninput="buscarNoGuia()" />
     </div>
-    
     <div class="category-list" id="categoryList"></div>
-
     <div id="guiaLojasContainer" style="display:none;">
       <div style="padding: 0 20px 10px;">
         <button class="back-btn" onclick="voltarCategorias()">← Voltar para Categorias</button>
@@ -178,13 +205,12 @@
     <div style="height:24px"></div>
   </section>
 
-  <!-- CONHEÇA ANGATUBA -->
+  <!-- TURISMO -->
   <section class="page" id="page-turismo">
     <div class="page-head">
       <h1>Conheça Angatuba</h1>
       <p>Descubra os encantos da cidade</p>
     </div>
-    
     <div class="turismo-cards-grid">
       <div class="turismo-card" onclick="goTo('pontos')">
         <h3>PONTOS<br><span>TURÍSTICOS</span></h3>
@@ -193,7 +219,6 @@
         <h3>HISTÓRIA<br><span>E FOTOS</span></h3>
       </div>
     </div>
-
     <div class="banner-info">
       <div class="banner-info-text">
         <h3>Angatuba é pura vibração!</h3>
@@ -202,7 +227,6 @@
       </div>
       <div class="banner-info-img">🎉</div>
     </div>
-
     <h3 class="section-title-sub">INFORMAÇÕES</h3>
     <div class="info-cards-grid">
       <div class="info-card" onclick="abrirCategoriaTurismo('Restaurantes')">
@@ -218,7 +242,6 @@
         <h4>POSTOS<br><span>COMBUSTÍVEL</span></h4>
       </div>
     </div>
-
     <div class="emergencia-banner" onclick="goTo('emergencia')">
       <h2>TELEFONES<br><span>DE EMERGÊNCIA</span></h2>
       <div class="alert-icon">⚠️</div>
@@ -226,7 +249,7 @@
     <div style="height:24px"></div>
   </section>
 
-  <!-- PONTOS TURÍSTICOS -->
+  <!-- PONTOS -->
   <section class="page" id="page-pontos">
     <div class="page-head">
       <h1>Pontos Turísticos</h1>
@@ -269,7 +292,7 @@
   <section class="page" id="page-sobre">
     <div class="page-head">
       <h1>Sobre o app</h1>
-      <p>Angatuba App · v2.5</p>
+      <p>Angatuba App · v2.6</p>
     </div>
     <div class="about-card">
       <div class="about-icon">

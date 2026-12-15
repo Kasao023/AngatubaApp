@@ -18,7 +18,6 @@ window.goTo = function (page) {
   document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
   var target = document.getElementById('page-' + page);
   if (!target) return;
-
   target.classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(function (b) {
     b.classList.toggle('active', b.dataset.page === page);
@@ -84,7 +83,7 @@ function atualizarPerfilSalvo() {
   if (bl) bl.textContent = 'Editar perfil';
 }
 
-/* ---------- CATEGORIAS COM IMAGENS (Unsplash) ---------- */
+/* ---------- CATEGORIAS COM IMAGENS ---------- */
 var CATEGORIAS = [
   { nome: "Academias", emoji: "🏋️", img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&q=80" },
   { nome: "Acessórios e Bijuterias", emoji: "💍", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200&q=80" },
@@ -160,7 +159,7 @@ window.abrirCategoriaTurismo = function (nomeCat) {
   setTimeout(function () { window.abrirCategoria(nomeCat); }, 100);
 };
 
-/* ---------- CARDS DE LOJA (fallback de imagem) ---------- */
+/* ---------- CARDS ---------- */
 function storeCardHTML(loja) {
   var thumb = loja.image
     ? '<div class="store-thumb" style="background-image:url(\'' + loja.image + '\');"></div>'
